@@ -1,26 +1,87 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  /* Smooth scroll but respect reduced-motion preferences */
+  html {
+    scroll-behavior: smooth;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Remove default focus rings, add custom ones */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-sage;
+  }
+
+  /* Scrollbar styling for the wishes section */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-sage/30 rounded-full;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Reusable input style for the entire app */
+  .input-base {
+    @apply w-full rounded-xl border border-sage/20 bg-white px-4 py-3
+           font-body text-sm text-charcoal placeholder:text-charcoal/40
+           transition-all duration-200
+           focus:border-sage focus:ring-2 focus:ring-sage/10 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           bg-sage px-6 py-3 font-body text-sm font-semibold text-white
+           transition-all duration-200
+           hover:bg-sage-dark active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           border border-sage/30 bg-transparent px-6 py-3
+           font-body text-sm font-semibold text-sage
+           transition-all duration-200
+           hover:bg-sage/5 active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+           bg-transparent px-3 py-2 font-body text-xs font-medium text-sage
+           transition-all duration-150
+           hover:bg-sage/10 active:scale-95;
+  }
+}
+
+/* Envelope animation keyframes — used by the EnvelopeReveal component */
+@keyframes envelope-flap-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes letter-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
 }
